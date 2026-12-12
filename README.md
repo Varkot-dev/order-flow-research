@@ -1,5 +1,12 @@
 # Does reacting to order flow improve execution?
 
+**Follow-up studies**
+
+- [Optimal fixed schedules](OPTIMIZATION.md) — A 74-vertex minimum cut solves the 24-fill scheduling problem. Python checks the reduction against 72 exhaustive searches.
+- [How stale is too stale?](control/METHODS.md) — Adding a predictive Markov signal changes the answer. The frozen policy beats the best fixed schedule with one block of delay and loses with two. A Go Bellman solver and independent Python evaluator quantify the switch.
+
+## Initial experiment with independent price shocks
+
 A Python research pipeline trains a split-order detector. A Go replay engine uses its last score to decide when to place the next child order. Python then compares transaction costs and early detection on paired synthetic tapes.
 
 **Finding.** Across 5,120 simulated parent orders, the adaptive policy changed mean shortfall by −0.0012 basis points relative to even spacing (95% interval −0.0035 to +0.0012). Early alerts moved by +0.14 percentage points (−0.63 to +0.94). Neither measure shows a clear improvement.

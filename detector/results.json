@@ -1,0 +1,80 @@
+{
+  "seed": 42,
+  "threshold": 0.4351829200857353,
+  "tests": {
+    "held_out_days": {
+      "events": 98304,
+      "days": 24,
+      "logistic": {
+        "prevalence": 0.2500712076822917,
+        "average_precision": 0.4494569767608284,
+        "roc_auc": 0.6701941493814193
+      },
+      "imbalance_24": {
+        "prevalence": 0.2500712076822917,
+        "average_precision": 0.38697537917930447,
+        "roc_auc": 0.6347788575354134
+      },
+      "recall_at_threshold": 0.22897937599153886,
+      "mixed_tape_inactive_flag_rate": 0.051111623553668564,
+      "early_detection": {
+        "episodes_with_fills": 279,
+        "early_hits": 104,
+        "early_rate": 0.3727598566308244,
+        "matched_null_hits": 54,
+        "matched_null_rate": 0.1935483870967742
+      },
+      "early_imbalance_24": {
+        "episodes_with_fills": 279,
+        "early_hits": 152,
+        "early_rate": 0.5448028673835126,
+        "matched_null_hits": 77,
+        "matched_null_rate": 0.27598566308243727
+      },
+      "imbalance_24_null_flag_rate": 0.052652994791666664,
+      "paired_background_flag_rate": 0.042999267578125,
+      "paired_background_vs_original_labels": {
+        "prevalence": 0.2500712076822917,
+        "average_precision": 0.24526370702778888,
+        "roc_auc": 0.4878682306577929
+      }
+    },
+    "held_out_bursty_schedule": {
+      "events": 98304,
+      "days": 24,
+      "logistic": {
+        "prevalence": 0.25555419921875,
+        "average_precision": 0.403574906177808,
+        "roc_auc": 0.6387022992414002
+      },
+      "imbalance_24": {
+        "prevalence": 0.25555419921875,
+        "average_precision": 0.3498037638423338,
+        "roc_auc": 0.6163797210293172
+      },
+      "recall_at_threshold": 0.21140832736247114,
+      "mixed_tape_inactive_flag_rate": 0.06418244923615096,
+      "early_detection": {
+        "episodes_with_fills": 284,
+        "early_hits": 106,
+        "early_rate": 0.3732394366197183,
+        "matched_null_hits": 71,
+        "matched_null_rate": 0.25
+      },
+      "early_imbalance_24": {
+        "episodes_with_fills": 284,
+        "early_hits": 145,
+        "early_rate": 0.5105633802816901,
+        "matched_null_hits": 84,
+        "matched_null_rate": 0.29577464788732394
+      },
+      "imbalance_24_null_flag_rate": 0.05743408203125,
+      "paired_background_flag_rate": 0.049204508463541664,
+      "paired_background_vs_original_labels": {
+        "prevalence": 0.25555419921875,
+        "average_precision": 0.2493278927397266,
+        "roc_auc": 0.4925760487830076
+      }
+    }
+  }
+}

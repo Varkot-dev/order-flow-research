@@ -1,0 +1,62 @@
+{
+  "41": {
+    "jittered": {
+      "cost_bps": 0.0036,
+      "fixed32_24": 0.00156,
+      "fixed32_64": -0.00098
+    },
+    "front_loaded": {
+      "cost_bps": 0.03339,
+      "fixed32_24": 0.03125,
+      "fixed32_64": 0.02266
+    }
+  },
+  "42": {
+    "jittered": {
+      "cost_bps": 0.00525,
+      "fixed32_24": -0.00156,
+      "fixed32_64": -0.00547
+    },
+    "front_loaded": {
+      "cost_bps": 0.03606,
+      "fixed32_24": 0.03027,
+      "fixed32_64": 0.01582
+    }
+  },
+  "43": {
+    "jittered": {
+      "cost_bps": 0.00232,
+      "fixed32_24": 0.00391,
+      "fixed32_64": 0.0002
+    },
+    "front_loaded": {
+      "cost_bps": 0.0509,
+      "fixed32_24": 0.0293,
+      "fixed32_64": 0.02012
+    }
+  },
+  "44": {
+    "jittered": {
+      "cost_bps": 0.00552,
+      "fixed32_24": 0.00039,
+      "fixed32_64": -0.00254
+    },
+    "front_loaded": {
+      "cost_bps": 0.04855,
+      "fixed32_24": 0.03262,
+      "fixed32_64": 0.01973
+    }
+  },
+  "45": {
+    "jittered": {
+      "cost_bps": 0.00373,
+      "fixed32_24": 0.00137,
+      "fixed32_64": 0.00176
+    },
+    "front_loaded": {
+      "cost_bps": 0.03872,
+      "fixed32_24": 0.02852,
+      "fixed32_64": 0.01738
+    }
+  }
+}

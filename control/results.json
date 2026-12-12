@@ -1,0 +1,81 @@
+{
+  "enumeration_error_bps": 3.3306690738754696e-16,
+  "static_bps": 0.9146992635917881,
+  "frozen_policy_intercept_bps": 0.9239838808124301,
+  "exposure": -1.1118908231954567,
+  "breakeven_drift_bps_per_event": 0.008350295754720766,
+  "convergence": [
+    {
+      "grid_per_lot": 64,
+      "lower": 0.8976121259979977,
+      "policy_cost": 0.9018673585390539,
+      "upper": 0.9051286175986752,
+      "max_regret_bps": 0.0042552325410561975
+    },
+    {
+      "grid_per_lot": 256,
+      "lower": 0.9007624877897087,
+      "policy_cost": 0.9017507184171,
+      "upper": 0.9027527686554002,
+      "max_regret_bps": 0.0009882306273912844
+    },
+    {
+      "grid_per_lot": 1024,
+      "lower": 0.9014786445223788,
+      "policy_cost": 0.9017462606246982,
+      "upper": 0.901989433885735,
+      "max_regret_bps": 0.00026761610231940125
+    },
+    {
+      "grid_per_lot": 4096,
+      "lower": 0.9016817900863883,
+      "policy_cost": 0.901746064348521,
+      "upper": 0.9018036660320501,
+      "max_regret_bps": 6.427426213273524e-05
+    }
+  ],
+  "scenarios": {
+    "fresh": {
+      "effective_drift_bps": 0.02,
+      "mean_cost_bps": 0.901746064348521,
+      "refit_cost_bps": 0.901746064348521,
+      "refit_lower_bound": 0.9016817900863883,
+      "savings_vs_static_bps": 0.0129531992432671
+    },
+    "one_block_late": {
+      "effective_drift_bps": 0.01,
+      "mean_cost_bps": 0.9128649725804755,
+      "refit_cost_bps": 0.9110460159762374,
+      "refit_lower_bound": 0.9109832532509392,
+      "savings_vs_static_bps": 0.0018342910113126054
+    },
+    "two_blocks_late": {
+      "effective_drift_bps": 0.005,
+      "mean_cost_bps": 0.9184244266964529,
+      "refit_cost_bps": 0.9137347439537311,
+      "refit_lower_bound": 0.9136738139231546,
+      "savings_vs_static_bps": -0.0037251631046647526
+    },
+    "three_blocks_late": {
+      "effective_drift_bps": 0.0025,
+      "mean_cost_bps": 0.9212041537544414,
+      "refit_cost_bps": 0.9144545168438123,
+      "refit_lower_bound": 0.9143984211849836,
+      "savings_vs_static_bps": -0.006504890162653321
+    },
+    "no_signal": {
+      "effective_drift_bps": 0.0,
+      "mean_cost_bps": 0.9239838808124301,
+      "refit_cost_bps": 0.9146992635917883,
+      "refit_lower_bound": 0.914640641706475,
+      "savings_vs_static_bps": -0.009284617220642
+    },
+    "reversed": {
+      "effective_drift_bps": -0.02,
+      "mean_cost_bps": 0.9462216972763392,
+      "refit_cost_bps": 0.901746064348521,
+      "refit_lower_bound": 0.9016817900863883,
+      "savings_vs_static_bps": -0.0315224336845511
+    }
+  }
+}

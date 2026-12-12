@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: github.com/Varkot-dev/order-flow-research
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkObserve-9   	43096113	        29.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkObserve-9   	40645772	        29.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkObserve-9   	43760682	        29.37 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/Varkot-dev/order-flow-research	3.862s

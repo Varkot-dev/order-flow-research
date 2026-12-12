@@ -1,0 +1,52 @@
+{
+  "parity_events": 98304,
+  "max_abs_error": 3.3306690738754696e-16,
+  "parents": 5120,
+  "observer_cutoff": 0.6666666666666666,
+  "policies": {
+    "even": {
+      "alert_pct": 8.4765625,
+      "mean_bps": 0.9089233929276398,
+      "worst_5pct_mean_bps": 6.098557297247423,
+      "mean_tick": 47.0
+    },
+    "adaptive": {
+      "alert_pct": 8.61328125,
+      "mean_bps": 0.9076989984201245,
+      "worst_5pct_mean_bps": 6.02426914643277,
+      "mean_tick": 46.26414388020833
+    },
+    "reassigned": {
+      "alert_pct": 8.515625,
+      "mean_bps": 0.9070795580419073,
+      "worst_5pct_mean_bps": 6.029698332263386,
+      "mean_tick": 46.26414388020833
+    }
+  },
+  "paired": {
+    "adaptive_minus_even": {
+      "alert_pp": [
+        0.13672,
+        -0.625,
+        0.9375
+      ],
+      "cost_bps": [
+        -0.00122,
+        -0.00352,
+        0.00116
+      ]
+    },
+    "adaptive_minus_reassigned": {
+      "alert_pp": [
+        0.09766,
+        -0.21484,
+        0.41016
+      ],
+      "cost_bps": [
+        0.00062,
+        -0.00102,
+        0.00225
+      ]
+    }
+  }
+}

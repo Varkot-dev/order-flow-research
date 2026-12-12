@@ -1,0 +1,24 @@
+{
+  "audit": {
+    "schedules": 100000,
+    "max_mean_error_bps": 4.440892098500626e-16,
+    "max_variance_error_bps_squared": 1.7763568394002505e-15
+  },
+  "policies": {
+    "even": {
+      "mean_bps": 0.9312608260214283,
+      "sd_bps": 2.5066162450602607,
+      "worst_5pct_mean_bps": 6.101690258213402
+    },
+    "adaptive": {
+      "mean_bps": 0.9302388801298479,
+      "sd_bps": 2.4736905961454942,
+      "worst_5pct_mean_bps": 6.03294052426183
+    },
+    "reassigned": {
+      "mean_bps": 0.9302388801298479,
+      "sd_bps": 2.4736905961454942,
+      "worst_5pct_mean_bps": 6.03294052426183
+    }
+  }
+}

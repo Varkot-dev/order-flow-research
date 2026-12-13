@@ -265,3 +265,21 @@ class MainTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TransferTest(unittest.TestCase):
+    def test_fitted_day_flags_its_own_share(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("itch_transfer", ROOT / "itch" / "transfer.py")
+        transfer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(transfer)
+        rng = np.random.default_rng(0)
+        warm = transfer.WARMUP
+        a = np.r_[np.full(warm, 9.0), rng.random(10_000)]
+        b = np.r_[np.full(warm, 9.0), rng.random(10_000) * 2]  # a shifted distribution
+        fitted, rates = transfer.transfer({"a": a, "b": b})
+        self.assertAlmostEqual(rates["a"]["a"], 0.05, delta=0.001)
+        self.assertAlmostEqual(rates["b"]["b"], 0.05, delta=0.001)
+        self.assertGreater(rates["a"]["b"], 0.4)  # b's scores exceed a's cutoff far more often
+        self.assertLess(rates["b"]["a"], 0.001)
+        self.assertGreater(fitted["b"], fitted["a"])

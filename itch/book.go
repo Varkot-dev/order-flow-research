@@ -1,6 +1,9 @@
 package itch
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+)
 
 // Orders at one price form a FIFO queue. Partial cancels and executions keep
 // an order's place; a replace sends the new order to the back.
@@ -19,30 +22,51 @@ type level struct {
 	shares     uint64
 	count      int
 	head, tail *order
+	half       *halfBook // owner, so removal needs no instrument lookup
 }
 
 type halfBook struct {
 	levels map[uint32]*level
+	ranks  []uint32 // rank of every level's price, ascending, so the best is last
+	spare  []*level // emptied levels, reused by push
 	best   uint32
 	has    bool
 	bid    bool
 }
 
-func (h *halfBook) better(a, b uint32) bool {
+// rank orders prices so that better is larger: bids by price, asks reversed.
+func (h *halfBook) rank(p uint32) uint32 {
 	if h.bid {
-		return a > b
+		return p
 	}
-	return a < b
+	return ^p
+}
+
+// track adds or removes the level at rank r and refreshes the best price.
+// Activity concentrates near the best, at the cheap end of the slice.
+func (h *halfBook) track(r uint32, add bool) {
+	i, _ := slices.BinarySearch(h.ranks, r)
+	if add {
+		h.ranks = slices.Insert(h.ranks, i, r)
+	} else {
+		h.ranks = slices.Delete(h.ranks, i, i+1)
+	}
+	if h.has = len(h.ranks) > 0; h.has {
+		h.best = h.rank(h.ranks[len(h.ranks)-1])
+	}
 }
 
 func (h *halfBook) push(o *order) {
 	l := h.levels[o.price]
 	if l == nil {
-		l = &level{price: o.price}
-		h.levels[o.price] = l
-		if !h.has || h.better(o.price, h.best) {
-			h.best, h.has = o.price, true
+		if n := len(h.spare); n > 0 {
+			l, h.spare = h.spare[n-1], h.spare[:n-1]
+		} else {
+			l = new(level)
 		}
+		*l = level{price: o.price, half: h}
+		h.levels[o.price] = l
+		h.track(h.rank(o.price), true)
 	}
 	o.lvl, o.prev, o.next = l, l.tail, nil
 	if l.tail != nil {
@@ -71,15 +95,8 @@ func (h *halfBook) unlink(o *order) {
 	l.count--
 	if l.count == 0 {
 		delete(h.levels, l.price)
-		if l.price == h.best {
-			// Rare relative to updates; a scan keeps the structure simple.
-			h.has = false
-			for p := range h.levels {
-				if !h.has || h.better(p, h.best) {
-					h.best, h.has = p, true
-				}
-			}
-		}
+		h.track(h.rank(l.price), false)
+		h.spare = append(h.spare, l)
 	}
 }
 
@@ -106,32 +123,34 @@ type Stats struct {
 // Book is the displayed limit order book for every instrument it is fed.
 type Book struct {
 	orders map[uint64]*order
-	sides  map[uint16]*[2]halfBook
+	sides  map[uint32]*[2]halfBook // keyed by locate; uint32 keys take the runtime fast path
+	free   *order                  // removed orders, linked through next, reused by add
 	Stats  Stats
 }
 
 func NewBook() *Book {
-	return &Book{orders: map[uint64]*order{}, sides: map[uint16]*[2]halfBook{}}
+	return &Book{orders: map[uint64]*order{}, sides: map[uint32]*[2]halfBook{}}
 }
 
-func (b *Book) half(locate uint16, side byte) (*halfBook, error) {
+// half returns an instrument's two sides and the one named, creating them.
+func (b *Book) half(locate uint16, side byte) (*[2]halfBook, *halfBook, error) {
 	if side != 'B' && side != 'S' {
-		return nil, fmt.Errorf("itch: invalid side %q", side)
+		return nil, nil, fmt.Errorf("itch: invalid side %q", side)
 	}
-	s := b.sides[locate]
+	s := b.sides[uint32(locate)]
 	if s == nil {
 		s = &[2]halfBook{{levels: map[uint32]*level{}, bid: true}, {levels: map[uint32]*level{}}}
-		b.sides[locate] = s
+		b.sides[uint32(locate)] = s
 	}
 	if side == 'B' {
-		return &s[0], nil
+		return s, &s[0], nil
 	}
-	return &s[1], nil
+	return s, &s[1], nil
 }
 
 // lookup is half without creating state, for read-only queries.
 func (b *Book) lookup(locate uint16, side byte) *halfBook {
-	s := b.sides[locate]
+	s := b.sides[uint32(locate)]
 	if s == nil || (side != 'B' && side != 'S') {
 		return nil
 	}
@@ -145,17 +164,17 @@ func (b *Book) add(ref uint64, locate uint16, side byte, price, shares uint32) e
 	if _, dup := b.orders[ref]; dup {
 		return fmt.Errorf("itch: duplicate order %d", ref)
 	}
-	h, err := b.half(locate, side)
+	s, h, err := b.half(locate, side)
 	if err != nil {
 		return err
 	}
 	if shares == 0 {
 		return fmt.Errorf("itch: order %d has no shares", ref)
 	}
-	o := &order{ref: ref, locate: locate, side: side, price: price, shares: shares}
+	o := b.alloc()
+	*o = order{ref: ref, locate: locate, side: side, price: price, shares: shares}
 	h.push(o)
 	b.orders[ref] = o
-	s := b.sides[locate]
 	if s[0].has && s[1].has && s[0].best >= s[1].best {
 		b.Stats.Crossed++
 	}
@@ -176,9 +195,24 @@ func (b *Book) reduce(o *order, shares uint32) error {
 }
 
 func (b *Book) remove(o *order) {
-	h, _ := b.half(o.locate, o.side)
-	h.unlink(o)
+	o.lvl.half.unlink(o)
 	delete(b.orders, o.ref)
+	*o = order{next: b.free}
+	b.free = o
+}
+
+// alloc takes an order from the free list, refilling it a block at a time.
+func (b *Book) alloc() *order {
+	if b.free == nil {
+		block := make([]order, 256)
+		for i := range block[:len(block)-1] {
+			block[i].next = &block[i+1]
+		}
+		b.free = &block[0]
+	}
+	o := b.free
+	b.free = o.next
+	return o
 }
 
 func ahead(o *order) (shares uint64, n int) {

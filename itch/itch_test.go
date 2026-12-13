@@ -637,6 +637,70 @@ func BenchmarkDecodeApply(b *testing.B) {
 	b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N)/n, "ns/msg")
 }
 
+// deepStream is one instrument with about 3,000 resting orders spread over
+// 1,000 price levels per side. Every execution takes the head of the best
+// level, so the best level empties often while the book stays deep.
+func deepStream(n int) []byte {
+	rng := rand.New(rand.NewSource(2))
+	const tick, span = 100, 1000
+	const mid = uint32(10_000_000)
+	var queues [2][span + 1][]uint64 // bids then asks, by ticks from mid
+	best := [2]int{span + 1, span + 1}
+	size, next, ts := 0, uint64(1), uint64(34_200_000_000_000)
+	price := func(s, k int) uint32 {
+		if s == 0 {
+			return mid - uint32(k)*tick
+		}
+		return mid + uint32(k)*tick
+	}
+	data := make([]byte, 0, 36*n)
+	for i := 0; i < n; i++ {
+		ts += 1 + uint64(rng.Intn(1000))
+		s := rng.Intn(2)
+		if size < 3000 || rng.Intn(2) == 0 || best[s] > span {
+			k := 1 + rng.Intn(span)
+			queues[s][k] = append(queues[s][k], next)
+			best[s] = min(best[s], k)
+			data = Append(data, Message{Type: 'A', Locate: 1, Timestamp: ts, Ref: next, Side: "BS"[s], Shares: 100, Stock: "DEEP", Price: price(s, k)})
+			next++
+			size++
+			continue
+		}
+		q := &queues[s][best[s]]
+		data = Append(data, Message{Type: 'E', Locate: 1, Timestamp: ts, Ref: (*q)[0], Shares: 100, Match: uint64(i)})
+		*q = (*q)[1:]
+		size--
+		for best[s] <= span && len(queues[s][best[s]]) == 0 {
+			best[s]++
+		}
+	}
+	return data
+}
+
+func BenchmarkDeepBook(b *testing.B) {
+	const n = 100_000
+	data := deepStream(n)
+	b.SetBytes(int64(len(data)))
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		r, bk := NewReader(bytes.NewReader(data)), NewBook()
+		for {
+			m, err := r.Next()
+			if err == io.EOF {
+				break
+			}
+			if err != nil {
+				b.Fatal(err)
+			}
+			if _, _, err := bk.Apply(m); err != nil {
+				b.Fatal(err)
+			}
+		}
+	}
+	b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N)/n, "ns/msg")
+}
+
 type failingReader struct{ data []byte }
 
 func (f *failingReader) Read(p []byte) (int, error) {

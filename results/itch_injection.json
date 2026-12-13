@@ -1,0 +1,649 @@
+{
+ "date": "2019-12-30",
+ "seed": 20191230,
+ "replicates": 8,
+ "block": 256,
+ "frozen_threshold": 0.4351829200857353,
+ "symbols": {
+  "AAPL": {
+   "trades": 40120,
+   "blocks": 156,
+   "untouched_alert_rate_after_warmup": 0.2085580187737168,
+   "schedules": {
+    "uniform": {
+     "parents": 942,
+     "logistic": {
+      "prevalence": 0.2591693668993021,
+      "average_precision": 0.2915305192616444,
+      "roc_auc": 0.5420569607532877,
+      "untouched_vs_labels_roc_auc": 0.4994993114969607,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.2859117848598872,
+       "untouched_flag_rate": 0.20927218344965104,
+       "early": {
+        "episodes_with_fills": 942,
+        "early_hits": 510,
+        "early_rate": 0.5414012738853503,
+        "matched_null_hits": 523,
+        "matched_null_rate": 0.5552016985138004
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.6751826186015647,
+       "recall": 0.07705901446208961,
+       "untouched_flag_rate": 0.05019940179461615,
+       "early": {
+        "episodes_with_fills": 942,
+        "early_hits": 162,
+        "early_rate": 0.17197452229299362,
+        "matched_null_hits": 177,
+        "matched_null_rate": 0.18789808917197454
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.2591693668993021,
+      "average_precision": 0.27516133567702455,
+      "roc_auc": 0.5296392220426727,
+      "untouched_vs_labels_roc_auc": 0.5097605142370032,
+      "untouched_95th": {
+       "threshold": 0.8333333333333334,
+       "recall": 0.07330824807953548,
+       "untouched_flag_rate": 0.06969092721834497,
+       "early": {
+        "episodes_with_fills": 942,
+        "early_hits": 289,
+        "early_rate": 0.3067940552016985,
+        "matched_null_hits": 299,
+        "matched_null_rate": 0.3174097664543524
+       }
+      }
+     }
+    },
+    "frontloaded": {
+     "parents": 941,
+     "logistic": {
+      "prevalence": 0.25874563808574275,
+      "average_precision": 0.3204260782808236,
+      "roc_auc": 0.5862520439571893,
+      "untouched_vs_labels_roc_auc": 0.4932293843174108,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.3264416535214999,
+       "untouched_flag_rate": 0.20927218344965104,
+       "early": {
+        "episodes_with_fills": 941,
+        "early_hits": 493,
+        "early_rate": 0.5239107332624867,
+        "matched_null_hits": 427,
+        "matched_null_rate": 0.4537725823591923
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.6751826186015647,
+       "recall": 0.08966007200741749,
+       "untouched_flag_rate": 0.05019940179461615,
+       "early": {
+        "episodes_with_fills": 941,
+        "early_hits": 147,
+        "early_rate": 0.15621679064824653,
+        "matched_null_hits": 140,
+        "matched_null_rate": 0.1487778958554729
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.25874563808574275,
+      "average_precision": 0.2853457416204498,
+      "roc_auc": 0.5455738016213347,
+      "untouched_vs_labels_roc_auc": 0.5018292616410571,
+      "untouched_95th": {
+       "threshold": 0.8333333333333334,
+       "recall": 0.08486760509109299,
+       "untouched_flag_rate": 0.06969092721834497,
+       "early": {
+        "episodes_with_fills": 941,
+        "early_hits": 288,
+        "early_rate": 0.30605738575983,
+        "matched_null_hits": 227,
+        "matched_null_rate": 0.2412327311370882
+       }
+      }
+     }
+    },
+    "bursty": {
+     "parents": 919,
+     "logistic": {
+      "prevalence": 0.2540347706879362,
+      "average_precision": 0.2777777247990425,
+      "roc_auc": 0.5364887331408069,
+      "untouched_vs_labels_roc_auc": 0.4926187090259422,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.27578340589930705,
+       "untouched_flag_rate": 0.20927218344965104,
+       "early": {
+        "episodes_with_fills": 919,
+        "early_hits": 500,
+        "early_rate": 0.544069640914037,
+        "matched_null_hits": 496,
+        "matched_null_rate": 0.5397170837867247
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.6751826186015647,
+       "recall": 0.06755381124670387,
+       "untouched_flag_rate": 0.05019940179461615,
+       "early": {
+        "episodes_with_fills": 919,
+        "early_hits": 151,
+        "early_rate": 0.16430903155603918,
+        "matched_null_hits": 169,
+        "matched_null_rate": 0.1838955386289445
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.2540347706879362,
+      "average_precision": 0.2639601330438904,
+      "roc_auc": 0.5209955848270734,
+      "untouched_vs_labels_roc_auc": 0.5043117969972865,
+      "untouched_95th": {
+       "threshold": 0.8333333333333334,
+       "recall": 0.07106150732814129,
+       "untouched_flag_rate": 0.06969092721834497,
+       "early": {
+        "episodes_with_fills": 919,
+        "early_hits": 264,
+        "early_rate": 0.28726877040261156,
+        "matched_null_hits": 310,
+        "matched_null_rate": 0.3373231773667029
+       }
+      }
+     }
+    }
+   }
+  },
+  "MSFT": {
+   "trades": 19086,
+   "blocks": 74,
+   "untouched_alert_rate_after_warmup": 0.11560298601619177,
+   "schedules": {
+    "uniform": {
+     "parents": 453,
+     "logistic": {
+      "prevalence": 0.26030205386146915,
+      "average_precision": 0.3349059293843884,
+      "roc_auc": 0.5870463902178189,
+      "untouched_vs_labels_roc_auc": 0.49594430689655916,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.23160145930305698,
+       "untouched_flag_rate": 0.11673477941946978,
+       "early": {
+        "episodes_with_fills": 453,
+        "early_hits": 194,
+        "early_rate": 0.4282560706401766,
+        "matched_null_hits": 166,
+        "matched_null_rate": 0.36644591611479027
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5578192498214243,
+       "recall": 0.11349855327714178,
+       "untouched_flag_rate": 0.050246253798595826,
+       "early": {
+        "episodes_with_fills": 453,
+        "early_hits": 96,
+        "early_rate": 0.2119205298013245,
+        "matched_null_hits": 87,
+        "matched_null_rate": 0.19205298013245034
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.26030205386146915,
+      "average_precision": 0.3029841782705642,
+      "roc_auc": 0.5620080103529856,
+      "untouched_vs_labels_roc_auc": 0.5001802652049543,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.13886023399169706,
+       "untouched_flag_rate": 0.08817981766740018,
+       "early": {
+        "episodes_with_fills": 453,
+        "early_hits": 235,
+        "early_rate": 0.5187637969094923,
+        "matched_null_hits": 183,
+        "matched_null_rate": 0.40397350993377484
+       }
+      }
+     }
+    },
+    "frontloaded": {
+     "parents": 471,
+     "logistic": {
+      "prevalence": 0.2698509378602117,
+      "average_precision": 0.40678435110815914,
+      "roc_auc": 0.6490748338899767,
+      "untouched_vs_labels_roc_auc": 0.5081879989695172,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.29772103973011677,
+       "untouched_flag_rate": 0.11673477941946978,
+       "early": {
+        "episodes_with_fills": 471,
+        "early_hits": 194,
+        "early_rate": 0.4118895966029724,
+        "matched_null_hits": 152,
+        "matched_null_rate": 0.3227176220806794
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5578192498214243,
+       "recall": 0.14741645025847633,
+       "untouched_flag_rate": 0.050246253798595826,
+       "early": {
+        "episodes_with_fills": 471,
+        "early_hits": 100,
+        "early_rate": 0.21231422505307856,
+        "matched_null_hits": 74,
+        "matched_null_rate": 0.15711252653927812
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.2698509378602117,
+      "average_precision": 0.3406974012754648,
+      "roc_auc": 0.5960809219524175,
+      "untouched_vs_labels_roc_auc": 0.49817837770214324,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.17243890008009125,
+       "untouched_flag_rate": 0.08817981766740018,
+       "early": {
+        "episodes_with_fills": 471,
+        "early_hits": 230,
+        "early_rate": 0.4883227176220807,
+        "matched_null_hits": 152,
+        "matched_null_rate": 0.3227176220806794
+       }
+      }
+     }
+    },
+    "bursty": {
+     "parents": 459,
+     "logistic": {
+      "prevalence": 0.2650502986482238,
+      "average_precision": 0.35757101394403706,
+      "roc_auc": 0.5998360844096904,
+      "untouched_vs_labels_roc_auc": 0.4986074406524985,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.25075364467506794,
+       "untouched_flag_rate": 0.11673477941946978,
+       "early": {
+        "episodes_with_fills": 459,
+        "early_hits": 206,
+        "early_rate": 0.44880174291938996,
+        "matched_null_hits": 177,
+        "matched_null_rate": 0.38562091503267976
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5578192498214243,
+       "recall": 0.12253521126760564,
+       "untouched_flag_rate": 0.050246253798595826,
+       "early": {
+        "episodes_with_fills": 459,
+        "early_hits": 122,
+        "early_rate": 0.2657952069716776,
+        "matched_null_hits": 97,
+        "matched_null_rate": 0.2113289760348584
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.2650502986482238,
+      "average_precision": 0.3122745339335923,
+      "roc_auc": 0.5669805123744213,
+      "untouched_vs_labels_roc_auc": 0.4960209945234249,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.14393377810723992,
+       "untouched_flag_rate": 0.08817981766740018,
+       "early": {
+        "episodes_with_fills": 459,
+        "early_hits": 227,
+        "early_rate": 0.49455337690631807,
+        "matched_null_hits": 188,
+        "matched_null_rate": 0.4095860566448802
+       }
+      }
+     }
+    }
+   }
+  },
+  "INTC": {
+   "trades": 8343,
+   "blocks": 32,
+   "untouched_alert_rate_after_warmup": 0.10738011837178403,
+   "schedules": {
+    "uniform": {
+     "parents": 190,
+     "logistic": {
+      "prevalence": 0.24980522593791202,
+      "average_precision": 0.3754003060403961,
+      "roc_auc": 0.6292545057439296,
+      "untouched_vs_labels_roc_auc": 0.5288693396108048,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.2722365501109578,
+       "untouched_flag_rate": 0.11015222342083184,
+       "early": {
+        "episodes_with_fills": 190,
+        "early_hits": 101,
+        "early_rate": 0.531578947368421,
+        "matched_null_hits": 93,
+        "matched_null_rate": 0.48947368421052634
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5371568764392327,
+       "recall": 0.1552809932225754,
+       "untouched_flag_rate": 0.05034160373966199,
+       "early": {
+        "episodes_with_fills": 190,
+        "early_hits": 65,
+        "early_rate": 0.34210526315789475,
+        "matched_null_hits": 57,
+        "matched_null_rate": 0.3
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.24980522593791202,
+      "average_precision": 0.31717709009185985,
+      "roc_auc": 0.5914435496676588,
+      "untouched_vs_labels_roc_auc": 0.5172707289685712,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.14058657710070174,
+       "untouched_flag_rate": 0.0756322665707779,
+       "early": {
+        "episodes_with_fills": 190,
+        "early_hits": 86,
+        "early_rate": 0.45263157894736844,
+        "matched_null_hits": 80,
+        "matched_null_rate": 0.42105263157894735
+       }
+      }
+     }
+    },
+    "frontloaded": {
+     "parents": 192,
+     "logistic": {
+      "prevalence": 0.2522174277837708,
+      "average_precision": 0.4231430846373311,
+      "roc_auc": 0.6725177179443375,
+      "untouched_vs_labels_roc_auc": 0.5050563439044742,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.3053344422003089,
+       "untouched_flag_rate": 0.11015222342083184,
+       "early": {
+        "episodes_with_fills": 192,
+        "early_hits": 92,
+        "early_rate": 0.4791666666666667,
+        "matched_null_hits": 73,
+        "matched_null_rate": 0.3802083333333333
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5371568764392327,
+       "recall": 0.17256742307235357,
+       "untouched_flag_rate": 0.05034160373966199,
+       "early": {
+        "episodes_with_fills": 192,
+        "early_hits": 62,
+        "early_rate": 0.3229166666666667,
+        "matched_null_hits": 41,
+        "matched_null_rate": 0.21354166666666666
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.2522174277837708,
+      "average_precision": 0.33756528660311025,
+      "roc_auc": 0.6051368607011689,
+      "untouched_vs_labels_roc_auc": 0.5054491621808884,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.1704882974931686,
+       "untouched_flag_rate": 0.0756322665707779,
+       "early": {
+        "episodes_with_fills": 192,
+        "early_hits": 97,
+        "early_rate": 0.5052083333333334,
+        "matched_null_hits": 52,
+        "matched_null_rate": 0.2708333333333333
+       }
+      }
+     }
+    },
+    "bursty": {
+     "parents": 198,
+     "logistic": {
+      "prevalence": 0.2586299892125135,
+      "average_precision": 0.38319095281002,
+      "roc_auc": 0.6223692545724933,
+      "untouched_vs_labels_roc_auc": 0.5062551216795317,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.26178890047503184,
+       "untouched_flag_rate": 0.11015222342083184,
+       "early": {
+        "episodes_with_fills": 198,
+        "early_hits": 103,
+        "early_rate": 0.5202020202020202,
+        "matched_null_hits": 98,
+        "matched_null_rate": 0.494949494949495
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5371568764392327,
+       "recall": 0.14766539219093963,
+       "untouched_flag_rate": 0.05034160373966199,
+       "early": {
+        "episodes_with_fills": 198,
+        "early_hits": 69,
+        "early_rate": 0.3484848484848485,
+        "matched_null_hits": 51,
+        "matched_null_rate": 0.25757575757575757
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.2586299892125135,
+      "average_precision": 0.32404962081420563,
+      "roc_auc": 0.5781988698712895,
+      "untouched_vs_labels_roc_auc": 0.500542943864957,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.14963503649635038,
+       "untouched_flag_rate": 0.0756322665707779,
+       "early": {
+        "episodes_with_fills": 198,
+        "early_hits": 95,
+        "early_rate": 0.4797979797979798,
+        "matched_null_hits": 71,
+        "matched_null_rate": 0.35858585858585856
+       }
+      }
+     }
+    }
+   }
+  },
+  "SPY": {
+   "trades": 23851,
+   "blocks": 93,
+   "untouched_alert_rate_after_warmup": 0.12342876361037541,
+   "schedules": {
+    "uniform": {
+     "parents": 566,
+     "logistic": {
+      "prevalence": 0.26169762274118485,
+      "average_precision": 0.34847086725114723,
+      "roc_auc": 0.6006767282686082,
+      "untouched_vs_labels_roc_auc": 0.5014798437070229,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.23639203748948612,
+       "untouched_flag_rate": 0.12347490671250681,
+       "early": {
+        "episodes_with_fills": 566,
+        "early_hits": 253,
+        "early_rate": 0.4469964664310954,
+        "matched_null_hits": 184,
+        "matched_null_rate": 0.3250883392226148
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5481320830788171,
+       "recall": 0.1201385829294669,
+       "untouched_flag_rate": 0.0503123558760639,
+       "early": {
+        "episodes_with_fills": 566,
+        "early_hits": 130,
+        "early_rate": 0.22968197879858657,
+        "matched_null_hits": 92,
+        "matched_null_rate": 0.1625441696113074
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.26169762274118485,
+      "average_precision": 0.31428412820247614,
+      "roc_auc": 0.5795769737574958,
+      "untouched_vs_labels_roc_auc": 0.505009694131347,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.1313934393399287,
+       "untouched_flag_rate": 0.07957737621064107,
+       "early": {
+        "episodes_with_fills": 566,
+        "early_hits": 265,
+        "early_rate": 0.46819787985865724,
+        "matched_null_hits": 212,
+        "matched_null_rate": 0.3745583038869258
+       }
+      }
+     }
+    },
+    "frontloaded": {
+     "parents": 559,
+     "logistic": {
+      "prevalence": 0.25581212527776614,
+      "average_precision": 0.39391995850997624,
+      "roc_auc": 0.6532080039692689,
+      "untouched_vs_labels_roc_auc": 0.4906961582503108,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.28081784843580343,
+       "untouched_flag_rate": 0.12347490671250681,
+       "early": {
+        "episodes_with_fills": 559,
+        "early_hits": 223,
+        "early_rate": 0.39892665474060823,
+        "matched_null_hits": 138,
+        "matched_null_rate": 0.24686940966010734
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5481320830788171,
+       "recall": 0.15428899223535678,
+       "untouched_flag_rate": 0.0503123558760639,
+       "early": {
+        "episodes_with_fills": 559,
+        "early_hits": 118,
+        "early_rate": 0.2110912343470483,
+        "matched_null_hits": 69,
+        "matched_null_rate": 0.12343470483005367
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.25581212527776614,
+      "average_precision": 0.3322068364647688,
+      "roc_auc": 0.6058266443654058,
+      "untouched_vs_labels_roc_auc": 0.496063935546489,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.16352871279014977,
+       "untouched_flag_rate": 0.07957737621064107,
+       "early": {
+        "episodes_with_fills": 559,
+        "early_hits": 269,
+        "early_rate": 0.481216457960644,
+        "matched_null_hits": 152,
+        "matched_null_rate": 0.27191413237924866
+       }
+      }
+     }
+    },
+    "bursty": {
+     "parents": 564,
+     "logistic": {
+      "prevalence": 0.25923965452182296,
+      "average_precision": 0.33509489195899456,
+      "roc_auc": 0.5908520811862552,
+      "untouched_vs_labels_roc_auc": 0.4961577042141323,
+      "frozen": {
+       "threshold": 0.4351829200857353,
+       "recall": 0.23038512079247953,
+       "untouched_flag_rate": 0.12347490671250681,
+       "early": {
+        "episodes_with_fills": 564,
+        "early_hits": 238,
+        "early_rate": 0.4219858156028369,
+        "matched_null_hits": 191,
+        "matched_null_rate": 0.33865248226950356
+       }
+      },
+      "untouched_95th": {
+       "threshold": 0.5481320830788171,
+       "recall": 0.1142828262407763,
+       "untouched_flag_rate": 0.0503123558760639,
+       "early": {
+        "episodes_with_fills": 564,
+        "early_hits": 131,
+        "early_rate": 0.2322695035460993,
+        "matched_null_hits": 103,
+        "matched_null_rate": 0.18262411347517732
+       }
+      }
+     },
+     "imbalance_24": {
+      "prevalence": 0.25923965452182296,
+      "average_precision": 0.30421238295595826,
+      "roc_auc": 0.5715119707116474,
+      "untouched_vs_labels_roc_auc": 0.5007080257027434,
+      "untouched_95th": {
+       "threshold": 0.6666666666666666,
+       "recall": 0.1265945618113818,
+       "untouched_flag_rate": 0.07957737621064107,
+       "early": {
+        "episodes_with_fills": 564,
+        "early_hits": 244,
+        "early_rate": 0.4326241134751773,
+        "matched_null_hits": 203,
+        "matched_null_rate": 0.3599290780141844
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

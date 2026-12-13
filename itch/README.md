@@ -59,7 +59,7 @@ With no parent the same windows alert 38.4% of the time. Waiting on the detector
 
 On all four days and symbols, every order that rested during the day was gone when Nasdaq's end-of-messages event arrived, no message referenced an unknown order, and no add or replace left the book crossed. Of 'E' executions at the order's displayed price, 96.9–100% filled the order at the head of its price queue, as price-time priority predicts. 'C' executions at another price, which include the opening and closing crosses, filled the head order 1–75% of the time; nothing requires them to. Both shares count every execution in the symbol, inside and outside regular hours. In a probe of December 30 through 9:44 a.m., 90% of the head orders skipped by a fill away from the head were themselves filled in the same nanosecond: one sweep reported out of strict queue order. That probe is not saved in this repository.
 
-Decoding and updating the book took 175–180 ns per message for one goroutine with GOMAXPROCS 4 in a [synthetic benchmark](../results/itch_benchmark.txt).
+Decoding and updating the book took 104–109 ns per message, with 140 allocations per 100,000 messages, for one goroutine with GOMAXPROCS 4 in a [synthetic benchmark](../results/itch_benchmark.txt). A deep book of 1,000 levels per side, where every execution empties the best level's head, takes 134–141 ns per message. The decoder reads frames in place from its buffer and interns symbols; the book reuses removed orders and emptied levels and keeps each side's prices in a sorted slice, so finding the next best price after a level empties is a binary search rather than a scan.
 
 ## Reproduce
 

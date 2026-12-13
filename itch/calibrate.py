@@ -29,10 +29,13 @@ An in-sample diagnostic refits each family on the held-out day itself. The held-
 is never used out of sample. Real tapes have no parent labels, so alert rates are rates of flags on
 real flow, not false-alarm rates against known truth.
 
-From the repository root, with the replay binary built (go build -buildvcs=false -o replay .):
-    OPENBLAS_NUM_THREADS=1 python itch/calibrate.py \\
-      --day 2019-07-30=DIR/final_07302019 --day 2019-08-30=DIR/final_08302019 \\
-      --day 2019-10-30=DIR/final_10302019 --day 2019-12-30=DIR/final_12302019 AAPL MSFT INTC SPY
+Write each day's tapes with itchsigns -trades into tapes/MMDDYYYY (itch/README.md), build replay
+(go build -buildvcs=false -o replay .), then from the repository root (about 4 minutes on 4 cores;
+--jobs does not change the output, which is byte-identical across runs):
+    OPENBLAS_NUM_THREADS=1 python itch/calibrate.py --jobs 4 \\
+      --day 2019-07-30=tapes/07302019 --day 2019-08-30=tapes/08302019 \\
+      --day 2019-10-30=tapes/10302019 --day 2019-12-30=tapes/12302019 AAPL MSFT INTC SPY
+More days are added with more --day DATE=DIR entries; each is held out in turn.
 """
 import argparse
 import json
@@ -133,7 +136,7 @@ def fit(family, days, seeds, target, maxfev=150, starts=3, parents=None):
     _, bounds, discrete = FAMILIES[family]
     names = list(bounds)
     lo, hi = (np.array([bounds[k][i] for k in names]) for i in (0, 1))
-    to_params = lambda z, extra: {**extra, **dict(zip(names, map(float, lo + (hi - lo) / (1 + np.exp(-z)))))}
+    to_params = lambda z, extra: {**extra, **dict(zip(names, map(float, lo + (hi - lo) / (1 + np.exp(-np.clip(z, -30, 30))))))}
     to_z = lambda x: np.log((np.asarray(x) - lo) / (hi - np.asarray(x)))
     grid = [to_z(x) for x in np.array(np.meshgrid(*[bounds[k][2] for k in names], indexing="ij")).reshape(len(names), -1).T]
     settings = [{}] if not discrete else [{"parents": k} for k in (parents or discrete["parents"])]

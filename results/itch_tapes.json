@@ -21,6 +21,9 @@
    "buy_share": 0.5235792622133599,
    "hidden_share_of_volume": 0.11470127026707168,
    "executions_at_queue_head": 0.9874634557256826,
+   "e_fills_at_queue_head": 0.9891865853861104,
+   "c_fills_at_queue_head": 0.6823529411764706,
+   "open_orders_at_end": 0,
    "orphans": 0,
    "crossed_updates": 0,
    "autocorrelation": {
@@ -40,6 +43,9 @@
    "buy_share": 0.5001047888504663,
    "hidden_share_of_volume": 0.1545435814035981,
    "executions_at_queue_head": 0.9550049554013875,
+   "e_fills_at_queue_head": 0.969054952646881,
+   "c_fills_at_queue_head": 0.1076388888888889,
+   "open_orders_at_end": 0,
    "orphans": 0,
    "crossed_updates": 0,
    "autocorrelation": {
@@ -59,6 +65,9 @@
    "buy_share": 0.5211554596667866,
    "hidden_share_of_volume": 0.16150517434669914,
    "executions_at_queue_head": 0.9731512496779181,
+   "e_fills_at_queue_head": 0.9989413508363328,
+   "c_fills_at_queue_head": 0.023391812865497075,
+   "open_orders_at_end": 0,
    "orphans": 0,
    "crossed_updates": 0,
    "autocorrelation": {
@@ -78,6 +87,9 @@
    "buy_share": 0.49285145276927594,
    "hidden_share_of_volume": 0.1485716823074756,
    "executions_at_queue_head": 0.9684296939134514,
+   "e_fills_at_queue_head": 1,
+   "c_fills_at_queue_head": 0.06332637439109255,
+   "open_orders_at_end": 0,
    "orphans": 0,
    "crossed_updates": 0,
    "autocorrelation": {

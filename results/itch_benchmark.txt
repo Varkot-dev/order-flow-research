@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: github.com/Varkot-dev/order-flow-research/itch
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkDecodeApply-4   	      56	  17973748 ns/op	 167.73 MB/s	       179.7 ns/msg	 4427827 B/op	  192771 allocs/op
+BenchmarkDecodeApply-4   	      67	  17471931 ns/op	 172.55 MB/s	       174.7 ns/msg	 4427725 B/op	  192771 allocs/op
+BenchmarkDecodeApply-4   	      68	  17930783 ns/op	 168.13 MB/s	       179.3 ns/msg	 4427724 B/op	  192771 allocs/op
+PASS
+ok  	github.com/Varkot-dev/order-flow-research/itch	3.518s

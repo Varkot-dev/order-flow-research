@@ -50,6 +50,7 @@ func session(t *testing.T) []byte {
 		{Type: 'D', Timestamp: 45, Locate: aapl, Ref: 99},
 		{Type: 'S', Timestamp: 50, Event: 'M'},
 		exec(60, 6, aapl, 30), // after hours
+		{Type: 'S', Timestamp: 70, Event: 'C'},
 	}
 	var b []byte
 	for _, m := range msgs {
@@ -113,6 +114,9 @@ func TestSession(t *testing.T) {
 		Executions:       8, // includes pre-market, non-printable and after hours
 		PrintableInHours: 5,
 		AtHeadShare:      .75, // both fills of order 6 queue behind order 4
+		AtHeadShareE:     4. / 6,
+		AtHeadShareC:     1,
+		EndOfMessages:    true,
 		Orphans:          1,
 		HiddenExecutions: 1, HiddenShares: 500,
 		DisplayedShares: 460,
@@ -200,8 +204,16 @@ func TestErrors(t *testing.T) {
 		{Type: 'A', Timestamp: 2, Locate: aapl, Ref: 1, Side: 'S', Shares: 100, Price: 1000},
 		{Type: 'E', Timestamp: 3, Locate: aapl, Ref: 1, Shares: 100, Match: 1},
 		{Type: 'S', Timestamp: 4, Event: 'Q'},
+		{Type: 'S', Timestamp: 5, Event: 'C'},
 	} {
 		quiet = itch.Append(quiet, m)
+	}
+	// The same session without its final system event: a cut on a frame boundary.
+	full := session(t)
+	noEnd := append(append([]byte{}, full[:len(full)-41]...), full[len(full)-27:]...)
+	var out bytes.Buffer
+	if err := run([]string{"-partial", "-symbol", "AAPL", write(t, "noend.itch", noEnd)}, nil, &out, &bytes.Buffer{}); err != nil {
+		t.Fatal("-partial rejected a file without end-of-messages:", err)
 	}
 	for _, c := range []struct {
 		args []string
@@ -210,6 +222,7 @@ func TestErrors(t *testing.T) {
 		{[]string{"-symbol", "TSLA", file}, "not in stock directory"},
 		{[]string{"-symbol", "AAPL", write(t, "quiet.itch", quiet)}, "no trades"},
 		{[]string{"-symbol", "AAPL", write(t, "cut.itch", session(t)[:50])}, "truncated"},
+		{[]string{"-symbol", "AAPL", write(t, "noend.itch", noEnd)}, "end-of-messages"},
 		{[]string{file}, "usage"},
 		{[]string{"-symbol", "AAPL"}, "usage"},
 		{[]string{"-symbol", "AAPL", filepath.Join(t.TempDir(), "missing")}, "no such file"},

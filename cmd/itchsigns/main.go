@@ -21,7 +21,10 @@ type Summary struct {
 	Skipped          map[string]int // unparsed, whole file
 	Executions       int            // displayed executions, any hours or printability
 	PrintableInHours int
-	AtHeadShare      float64
+	AtHeadShare      float64 // over Executions, not only the tape
+	AtHeadShareE     float64 // 'E' fills at the displayed price follow queue priority
+	AtHeadShareC     float64 // 'C' fills at another price, such as crosses, need not
+	EndOfMessages    bool    // the feed's final system event; false means a partial file
 	Orphans          int
 	Crossed          int
 	HiddenExecutions int // same hours window as the tape
@@ -73,6 +76,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 	allHours := fs.Bool("all-hours", false, "keep executions outside regular market hours")
 	summaryPath := fs.String("summary", "", "summary JSON path (default stderr)")
 	tradesPath := fs.String("trades", "", "per-trade CSV path")
+	partial := fs.Bool("partial", false, "accept input without the end-of-messages event")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -98,6 +102,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 	s := Summary{Symbol: *symbol, Messages: map[string]int{}, Skipped: map[string]int{}}
 	var found, open bool
 	var tape []itch.Execution
+	var fills, atHead [2]int // 'E', 'C'
 	for {
 		m, err := dec.Next()
 		if err == io.EOF {
@@ -111,6 +116,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 			if m.Event == 'Q' || m.Event == 'M' {
 				open = m.Event == 'Q'
 			}
+			s.EndOfMessages = s.EndOfMessages || m.Event == 'C'
 		case m.Type == 'R' && !found && m.Stock == *symbol:
 			s.Locate, found = m.Locate, true
 		}
@@ -133,7 +139,18 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 		if err != nil {
 			return err
 		}
-		if !ok || !e.Printable {
+		if !ok {
+			continue
+		}
+		k := 0
+		if m.Type == 'C' {
+			k = 1
+		}
+		fills[k]++
+		if e.AheadOrders == 0 {
+			atHead[k]++
+		}
+		if !e.Printable {
 			continue
 		}
 		if open {
@@ -152,6 +169,12 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 	s.Executions, s.Orphans, s.Crossed, s.OpenOrders = st.Executions, st.Orphans, st.Crossed, book.Len()
 	if st.Executions > 0 {
 		s.AtHeadShare = float64(st.AtHead) / float64(st.Executions)
+	}
+	if fills[0] > 0 {
+		s.AtHeadShareE = float64(atHead[0]) / float64(fills[0])
+	}
+	if fills[1] > 0 {
+		s.AtHeadShareC = float64(atHead[1]) / float64(fills[1])
 	}
 	for k, n := range dec.Skipped {
 		s.Skipped[string(k)] = n
@@ -173,7 +196,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 		s.BuyShare = float64(buys) / float64(s.Trades)
 	}
 
-	// Written before the no-trades check: it is what explains an empty tape.
+	// Written before the checks below: it is what explains a failure.
 	summary, err := json.MarshalIndent(s, "", "  ")
 	if err != nil {
 		return err
@@ -186,6 +209,10 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 	}
 	if err != nil {
 		return err
+	}
+	if !s.EndOfMessages && !*partial {
+		// A dropped download can end on a frame boundary and look like a clean EOF.
+		return fmt.Errorf("input ended before the end-of-messages event; use -partial to accept it")
 	}
 	if s.Trades == 0 {
 		return fmt.Errorf("no trades for %s", *symbol)

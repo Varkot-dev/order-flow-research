@@ -55,6 +55,10 @@ def main():
               "symbols": {}}
     for symbol in args.symbols:
         summary = json.loads((args.tapes / f"{symbol}.summary.json").read_text())
+        # A complete session ends with Nasdaq's end-of-messages event and an empty book.
+        if not summary["EndOfMessages"] or summary["OpenOrders"]:
+            raise SystemExit(f"{symbol}: incomplete session (EndOfMessages={summary['EndOfMessages']}, "
+                             f"OpenOrders={summary['OpenOrders']})")
         tape = np.loadtxt(args.tapes / f"{symbol}.trades.csv", delimiter=",", skiprows=1, dtype=np.int64, ndmin=2)
         signs = tape[:, 1]
         # A shuffle keeps the day's buy share and removes ordering.
@@ -67,6 +71,9 @@ def main():
             "buy_share": summary["BuyShare"],
             "hidden_share_of_volume": hidden / (hidden + shown),
             "executions_at_queue_head": summary["AtHeadShare"],
+            "e_fills_at_queue_head": summary["AtHeadShareE"],
+            "c_fills_at_queue_head": summary["AtHeadShareC"],
+            "open_orders_at_end": summary["OpenOrders"],
             "orphans": summary["Orphans"],
             "crossed_updates": summary["Crossed"],
             "autocorrelation": autocorrelation(signs.astype(float)),

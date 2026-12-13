@@ -183,7 +183,9 @@ class MainTests(unittest.TestCase):
             summary = {"Symbol": symbol, "PrintableInHours": int(fills.sum()) + 7 * k,
                        "MultiFillTrades": int((fills > 1).sum()), "BuyShare": float((signs > 0).mean()),
                        "HiddenShares": 1500 + k, "DisplayedShares": 8500 + 3 * k,
-                       "AtHeadShare": 0.97 - 0.01 * k, "Orphans": k, "Crossed": 2 * k}
+                       "AtHeadShare": 0.97 - 0.01 * k, "Orphans": k, "Crossed": 2 * k,
+                       "AtHeadShareE": 0.98 - 0.01 * k, "AtHeadShareC": 0.4 + 0.1 * k,
+                       "EndOfMessages": True, "OpenOrders": 0}
             (tapes / f"{symbol}.summary.json").write_text(json.dumps(summary))
             cls.summaries[symbol] = summary
 
@@ -236,6 +238,9 @@ class MainTests(unittest.TestCase):
             self.assertEqual(r["executions_at_queue_head"], s["AtHeadShare"])
             self.assertEqual(r["orphans"], s["Orphans"])
             self.assertEqual(r["crossed_updates"], s["Crossed"])
+            self.assertEqual(r["e_fills_at_queue_head"], s["AtHeadShareE"])
+            self.assertEqual(r["c_fills_at_queue_head"], s["AtHeadShareC"])
+            self.assertEqual(r["open_orders_at_end"], 0)
 
     def test_autocorrelation_and_alert_rates_from_tape_signs(self):
         threshold = MODEL["Threshold"]
@@ -283,3 +288,16 @@ class TransferTest(unittest.TestCase):
         self.assertGreater(rates["a"]["b"], 0.4)  # b's scores exceed a's cutoff far more often
         self.assertLess(rates["b"]["a"], 0.001)
         self.assertGreater(fitted["b"], fitted["a"])
+
+
+class IncompleteSessionTest(unittest.TestCase):
+    def test_open_orders_or_missing_end_event_are_rejected(self):
+        for bad in ({"EndOfMessages": False, "OpenOrders": 0}, {"EndOfMessages": True, "OpenOrders": 3}):
+            with tempfile.TemporaryDirectory() as tmp:
+                tapes = Path(tmp)
+                (tapes / "X.trades.csv").write_text("timestamp_ns,sign,shares,fills\n1,1,100,1\n")
+                (tapes / "X.summary.json").write_text(json.dumps(bad))
+                argv = ["study.py", "--tapes", tmp, "--date", "2000-01-03", "--out", str(tapes / "o.json"), "X"]
+                with mock.patch.object(sys, "argv", argv), self.assertRaises(SystemExit) as cm:
+                    study.main()
+                self.assertIn("incomplete session", str(cm.exception))

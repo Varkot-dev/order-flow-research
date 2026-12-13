@@ -129,6 +129,18 @@ func (b *Book) half(locate uint16, side byte) (*halfBook, error) {
 	return &s[1], nil
 }
 
+// lookup is half without creating state, for read-only queries.
+func (b *Book) lookup(locate uint16, side byte) *halfBook {
+	s := b.sides[locate]
+	if s == nil || (side != 'B' && side != 'S') {
+		return nil
+	}
+	if side == 'B' {
+		return &s[0]
+	}
+	return &s[1]
+}
+
 func (b *Book) add(ref uint64, locate uint16, side byte, price, shares uint32) error {
 	if _, dup := b.orders[ref]; dup {
 		return fmt.Errorf("itch: duplicate order %d", ref)
@@ -203,9 +215,16 @@ func (b *Book) Apply(m Message) (Execution, bool, error) {
 		b.remove(o)
 		return Execution{}, false, nil
 	case 'U':
+		// Validate first so a rejected replace leaves the original order in place.
+		if _, dup := b.orders[m.NewRef]; dup || m.Shares == 0 {
+			return Execution{}, false, fmt.Errorf("itch: invalid replace %d -> %d", m.Ref, m.NewRef)
+		}
 		side := o.side
 		b.remove(o)
 		return Execution{}, false, b.add(m.NewRef, m.Locate, side, m.Price, m.Shares)
+	}
+	if m.Shares == 0 {
+		return Execution{}, false, fmt.Errorf("itch: execution of order %d has no shares", m.Ref)
 	}
 	e := Execution{Timestamp: m.Timestamp, Locate: m.Locate, Ref: m.Ref, Match: m.Match,
 		Sign: 1, Shares: m.Shares, Price: o.price, Printable: m.Type == 'E' || m.Printable == 'Y'}
@@ -228,8 +247,8 @@ func (b *Book) Apply(m Message) (Execution, bool, error) {
 
 // Best returns the best price and its displayed shares.
 func (b *Book) Best(locate uint16, side byte) (price uint32, shares uint64, ok bool) {
-	h, err := b.half(locate, side)
-	if err != nil || !h.has {
+	h := b.lookup(locate, side)
+	if h == nil || !h.has {
 		return 0, 0, false
 	}
 	l := h.levels[h.best]
@@ -238,8 +257,8 @@ func (b *Book) Best(locate uint16, side byte) (price uint32, shares uint64, ok b
 
 // Depth returns the displayed shares and order count at one price.
 func (b *Book) Depth(locate uint16, side byte, price uint32) (shares uint64, orders int) {
-	h, err := b.half(locate, side)
-	if err != nil {
+	h := b.lookup(locate, side)
+	if h == nil {
 		return 0, 0
 	}
 	if l := h.levels[price]; l != nil {

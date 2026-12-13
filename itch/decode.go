@@ -81,7 +81,10 @@ func (d *Reader) Next() (Message, error) {
 		}
 		body := d.buf[:n]
 		if _, err := io.ReadFull(d.r, body); err != nil {
-			return Message{}, ErrTruncated
+			if err == io.EOF || err == io.ErrUnexpectedEOF {
+				return Message{}, ErrTruncated
+			}
+			return Message{}, err
 		}
 		want, ok := msgLen[body[0]]
 		if !ok {

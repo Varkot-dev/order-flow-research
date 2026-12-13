@@ -636,3 +636,49 @@ func BenchmarkDecodeApply(b *testing.B) {
 	}
 	b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N)/n, "ns/msg")
 }
+
+type failingReader struct{ data []byte }
+
+func (f *failingReader) Read(p []byte) (int, error) {
+	if len(f.data) == 0 {
+		return 0, errors.New("disk failed")
+	}
+	n := copy(p, f.data)
+	f.data = f.data[n:]
+	return n, nil
+}
+
+func TestEdgeCases(t *testing.T) {
+	b := NewBook()
+	add := Message{Type: 'A', Locate: 1, Ref: 1, Side: 'B', Shares: 100, Price: 10}
+	if _, _, err := b.Apply(add); err != nil {
+		t.Fatal(err)
+	}
+	add.Ref = 2
+	b.Apply(add)
+	// A rejected replace must not drop the original order.
+	if _, _, err := b.Apply(Message{Type: 'U', Locate: 1, Ref: 1, NewRef: 2, Shares: 5, Price: 11}); err == nil {
+		t.Fatal("accepted duplicate replacement ref")
+	}
+	if _, _, err := b.Apply(Message{Type: 'U', Locate: 1, Ref: 1, NewRef: 3, Price: 11}); err == nil {
+		t.Fatal("accepted zero-share replace")
+	}
+	if _, _, ok := b.Ahead(1); !ok || b.Len() != 2 {
+		t.Fatal("rejected replace removed the original")
+	}
+	if _, _, err := b.Apply(Message{Type: 'E', Locate: 1, Ref: 1}); err == nil || b.Stats.Executions != 0 {
+		t.Fatal("accepted zero-share execution")
+	}
+	// Queries for unseen instruments must not create state.
+	b.Best(9, 'B')
+	b.Depth(9, 'S', 10)
+	if len(b.sides) != 1 {
+		t.Fatal("read created book state")
+	}
+	// Real I/O failures must not masquerade as truncation.
+	frame := Append(nil, add)
+	_, err := NewReader(&failingReader{frame[:10]}).Next()
+	if err == nil || err == ErrTruncated || err.Error() != "disk failed" {
+		t.Fatal(err)
+	}
+}

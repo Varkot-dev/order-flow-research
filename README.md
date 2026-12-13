@@ -3,6 +3,7 @@
 **Follow-up studies**
 
 - [Optimal fixed schedules](OPTIMIZATION.md) — A 74-vertex minimum cut solves the 24-fill scheduling problem. Python checks the reduction against 72 exhaustive searches.
+- [From Nasdaq messages to a signed trade tape](itch/README.md) — A Go ITCH 5.0 decoder rebuilds the displayed book with FIFO queues and signs each execution. On seven real sessions, the detector's simulated 5% threshold flagged 5.3–23.9% of trades in four large symbols; refitting the simulator's persistence to real days brought a held-out day to 3–7% in 19 of 28 cases. The same decoder measures order-flow imbalance and queue-position fill rates.
 - [How stale is too stale?](control/METHODS.md) — Adding a predictive Markov signal changes the answer. The frozen policy beats the best fixed schedule with one block of delay and loses with two. A Go Bellman solver and independent Python evaluator quantify the switch.
 
 ## Initial experiment with independent price shocks

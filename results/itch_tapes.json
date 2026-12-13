@@ -1,0 +1,106 @@
+{
+ "date": "2019-12-30",
+ "threshold": 0.4351829200857353,
+ "warmup": 64,
+ "simulated_background": {
+  "trades": 49152,
+  "alert_rate": 0.0441468253968254,
+  "autocorrelation": {
+   "1": 0.20724921870392832,
+   "2": 0.06757953795992874,
+   "8": 0.028598245423655858,
+   "24": 0.024040699989159947,
+   "64": -0.003506377249383758
+  }
+ },
+ "symbols": {
+  "AAPL": {
+   "trades": 40120,
+   "executions": 60060,
+   "multi_fill_trades": 0.28200398803589233,
+   "buy_share": 0.5235792622133599,
+   "hidden_share_of_volume": 0.11470127026707168,
+   "executions_at_queue_head": 0.9874634557256826,
+   "e_fills_at_queue_head": 0.9891865853861104,
+   "c_fills_at_queue_head": 0.6823529411764706,
+   "open_orders_at_end": 0,
+   "orphans": 0,
+   "crossed_updates": 0,
+   "autocorrelation": {
+    "1": 0.5519696597496646,
+    "2": 0.3851705817352375,
+    "8": 0.06775974875836936,
+    "24": 0.03166305278824431,
+    "64": 0.00920168993691932
+   },
+   "alert_rate": 0.2085580187737168,
+   "alert_rate_shuffled": 0.003470141801477931
+  },
+  "MSFT": {
+   "trades": 19086,
+   "executions": 34993,
+   "multi_fill_trades": 0.3691187257675783,
+   "buy_share": 0.5001047888504663,
+   "hidden_share_of_volume": 0.1545435814035981,
+   "executions_at_queue_head": 0.9550049554013875,
+   "e_fills_at_queue_head": 0.969054952646881,
+   "c_fills_at_queue_head": 0.1076388888888889,
+   "open_orders_at_end": 0,
+   "orphans": 0,
+   "crossed_updates": 0,
+   "autocorrelation": {
+    "1": 0.34166403998854467,
+    "2": 0.20129936862140826,
+    "8": 0.05669072665106681,
+    "24": 0.008068785707891013,
+    "64": 0.02074861042310378
+   },
+   "alert_rate": 0.11560298601619177,
+   "alert_rate_shuffled": 0.00231311113447587
+  },
+  "INTC": {
+   "trades": 8343,
+   "executions": 19210,
+   "multi_fill_trades": 0.4444444444444444,
+   "buy_share": 0.5211554596667866,
+   "hidden_share_of_volume": 0.16150517434669914,
+   "executions_at_queue_head": 0.9731512496779181,
+   "e_fills_at_queue_head": 0.9989413508363328,
+   "c_fills_at_queue_head": 0.023391812865497075,
+   "open_orders_at_end": 0,
+   "orphans": 0,
+   "crossed_updates": 0,
+   "autocorrelation": {
+    "1": 0.45593577851231676,
+    "2": 0.23511594139193837,
+    "8": 0.025482412381331747,
+    "24": 0.01837602807746422,
+    "64": -0.004748113849326057
+   },
+   "alert_rate": 0.10738011837178403,
+   "alert_rate_shuffled": 0.001570237951443411
+  },
+  "SPY": {
+   "trades": 23851,
+   "executions": 41125,
+   "multi_fill_trades": 0.34359146367028637,
+   "buy_share": 0.49285145276927594,
+   "hidden_share_of_volume": 0.1485716823074756,
+   "executions_at_queue_head": 0.9684296939134514,
+   "e_fills_at_queue_head": 1,
+   "c_fills_at_queue_head": 0.06332637439109255,
+   "open_orders_at_end": 0,
+   "orphans": 0,
+   "crossed_updates": 0,
+   "autocorrelation": {
+    "1": 0.34173909539769304,
+    "2": 0.21421192534265607,
+    "8": 0.04713950278800093,
+    "24": 0.020808646017910538,
+    "64": 0.020049866170962907
+   },
+   "alert_rate": 0.12342876361037541,
+   "alert_rate_shuffled": 0.0013452726279059991
+  }
+ }
+}

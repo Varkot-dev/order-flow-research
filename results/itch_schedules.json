@@ -1,0 +1,706 @@
+{
+ "date": "2019-12-30",
+ "seed": 20191230,
+ "threshold": 0.4351829200857353,
+ "observer_cutoff": 0.6666666666666666,
+ "window": 160,
+ "early_events": 32,
+ "bootstrap_draws": 2000,
+ "label": "Simulated cost on real Nasdaq sign sequences; prices are simulated and independent of signs.",
+ "symbols": {
+  "AAPL": {
+   "windows": 250,
+   "trades_dropped": 120,
+   "policies": {
+    "no_parent": {
+     "detector_alert_pct": [
+      49.2,
+      43.2,
+      55.6
+     ],
+     "observer_alert_pct": [
+      44.8,
+      38.8,
+      50.8
+     ]
+    },
+    "even": {
+     "detector_alert_pct": [
+      44.8,
+      40.0,
+      49.6
+     ],
+     "observer_alert_pct": [
+      36.8,
+      32.2,
+      41.4
+     ],
+     "cost_bps": [
+      0.95422,
+      0.74093,
+      1.17485
+     ],
+     "expected_cost_bps": [
+      0.93126,
+      0.93126,
+      0.93126
+     ],
+     "worst_5pct_mean_bps": 6.15891,
+     "mean_tick": 47.0,
+     "forced_last_slot": 0.0
+    },
+    "adaptive": {
+     "detector_alert_pct": [
+      45.6,
+      41.2,
+      50.6
+     ],
+     "observer_alert_pct": [
+      38.8,
+      34.4,
+      43.4
+     ],
+     "cost_bps": [
+      0.95592,
+      0.74468,
+      1.17511
+     ],
+     "expected_cost_bps": [
+      0.9316,
+      0.93086,
+      0.93236
+     ],
+     "worst_5pct_mean_bps": 6.14208,
+     "mean_tick": 46.69392,
+     "forced_last_slot": 0.21567
+    },
+    "reassigned": {
+     "detector_alert_pct": [
+      45.8,
+      41.2,
+      50.6
+     ],
+     "observer_alert_pct": [
+      37.8,
+      33.4,
+      42.4
+     ],
+     "cost_bps": [
+      0.95069,
+      0.73968,
+      1.16944
+     ],
+     "expected_cost_bps": [
+      0.9316,
+      0.93086,
+      0.93237
+     ],
+     "worst_5pct_mean_bps": 6.13224,
+     "mean_tick": 46.69392,
+     "forced_last_slot": 0.21567
+    }
+   },
+   "paired": {
+    "adaptive_minus_even": {
+     "cost_bps": [
+      0.00171,
+      -0.00714,
+      0.0109
+     ],
+     "expected_cost_bps": [
+      0.00034,
+      -0.0004,
+      0.0011
+     ],
+     "detector_alert_pp": [
+      0.8,
+      -1.2,
+      2.8
+     ],
+     "observer_alert_pp": [
+      2.0,
+      -0.6,
+      4.6
+     ]
+    },
+    "adaptive_minus_reassigned": {
+     "cost_bps": [
+      0.00523,
+      -0.00377,
+      0.0141
+     ],
+     "expected_cost_bps": [
+      0.0,
+      -0.00104,
+      0.00096
+     ],
+     "detector_alert_pp": [
+      -0.2,
+      -1.4,
+      1.0
+     ],
+     "observer_alert_pp": [
+      1.0,
+      -0.6,
+      2.6
+     ]
+    }
+   }
+  },
+  "MSFT": {
+   "windows": 119,
+   "trades_dropped": 46,
+   "policies": {
+    "no_parent": {
+     "detector_alert_pct": [
+      29.41176,
+      21.84874,
+      37.81513
+     ],
+     "observer_alert_pct": [
+      20.16807,
+      13.44538,
+      27.73109
+     ]
+    },
+    "even": {
+     "detector_alert_pct": [
+      31.93277,
+      25.21008,
+      38.65546
+     ],
+     "observer_alert_pct": [
+      22.26891,
+      16.80672,
+      28.15126
+     ],
+     "cost_bps": [
+      0.84718,
+      0.49488,
+      1.16491
+     ],
+     "expected_cost_bps": [
+      0.93126,
+      0.93126,
+      0.93126
+     ],
+     "worst_5pct_mean_bps": 5.84298,
+     "mean_tick": 47.0,
+     "forced_last_slot": 0.0
+    },
+    "adaptive": {
+     "detector_alert_pct": [
+      29.83193,
+      23.52941,
+      36.55462
+     ],
+     "observer_alert_pct": [
+      20.16807,
+      14.70588,
+      26.06092
+     ],
+     "cost_bps": [
+      0.84954,
+      0.50495,
+      1.16698
+     ],
+     "expected_cost_bps": [
+      0.93105,
+      0.93022,
+      0.93193
+     ],
+     "worst_5pct_mean_bps": 5.77108,
+     "mean_tick": 46.44345,
+     "forced_last_slot": 0.13235
+    },
+    "reassigned": {
+     "detector_alert_pct": [
+      29.83193,
+      23.52941,
+      36.55462
+     ],
+     "observer_alert_pct": [
+      20.58824,
+      15.12605,
+      26.47059
+     ],
+     "cost_bps": [
+      0.8552,
+      0.50746,
+      1.17197
+     ],
+     "expected_cost_bps": [
+      0.93105,
+      0.93018,
+      0.932
+     ],
+     "worst_5pct_mean_bps": 5.82087,
+     "mean_tick": 46.44345,
+     "forced_last_slot": 0.13235
+    }
+   },
+   "paired": {
+    "adaptive_minus_even": {
+     "cost_bps": [
+      0.00236,
+      -0.01046,
+      0.01434
+     ],
+     "expected_cost_bps": [
+      -0.00021,
+      -0.00104,
+      0.00067
+     ],
+     "detector_alert_pp": [
+      -2.10084,
+      -5.46218,
+      1.2605
+     ],
+     "observer_alert_pp": [
+      -2.10084,
+      -5.46218,
+      1.2605
+     ]
+    },
+    "adaptive_minus_reassigned": {
+     "cost_bps": [
+      -0.00566,
+      -0.01633,
+      0.00411
+     ],
+     "expected_cost_bps": [
+      0.0,
+      -0.00132,
+      0.00127
+     ],
+     "detector_alert_pp": [
+      0.0,
+      -2.10084,
+      2.10084
+     ],
+     "observer_alert_pp": [
+      -0.42017,
+      -2.52101,
+      1.68067
+     ]
+    }
+   }
+  },
+  "INTC": {
+   "windows": 52,
+   "trades_dropped": 23,
+   "policies": {
+    "no_parent": {
+     "detector_alert_pct": [
+      25.0,
+      13.46154,
+      36.53846
+     ],
+     "observer_alert_pct": [
+      21.15385,
+      9.61538,
+      32.69231
+     ]
+    },
+    "even": {
+     "detector_alert_pct": [
+      28.84615,
+      20.19231,
+      38.46154
+     ],
+     "observer_alert_pct": [
+      22.11538,
+      12.5,
+      31.73077
+     ],
+     "cost_bps": [
+      1.20425,
+      0.62491,
+      1.74919
+     ],
+     "expected_cost_bps": [
+      0.93126,
+      0.93126,
+      0.93126
+     ],
+     "worst_5pct_mean_bps": 6.51034,
+     "mean_tick": 47.0,
+     "forced_last_slot": 0.0
+    },
+    "adaptive": {
+     "detector_alert_pct": [
+      32.69231,
+      23.07692,
+      41.34615
+     ],
+     "observer_alert_pct": [
+      19.23077,
+      10.57692,
+      27.88462
+     ],
+     "cost_bps": [
+      1.20634,
+      0.63254,
+      1.7587
+     ],
+     "expected_cost_bps": [
+      0.93065,
+      0.9294,
+      0.932
+     ],
+     "worst_5pct_mean_bps": 6.5562,
+     "mean_tick": 46.47756,
+     "forced_last_slot": 0.14223
+    },
+    "reassigned": {
+     "detector_alert_pct": [
+      31.73077,
+      22.11538,
+      41.34615
+     ],
+     "observer_alert_pct": [
+      20.19231,
+      11.53846,
+      29.80769
+     ],
+     "cost_bps": [
+      1.19773,
+      0.62383,
+      1.74679
+     ],
+     "expected_cost_bps": [
+      0.93065,
+      0.92942,
+      0.93199
+     ],
+     "worst_5pct_mean_bps": 6.42664,
+     "mean_tick": 46.47756,
+     "forced_last_slot": 0.14223
+    }
+   },
+   "paired": {
+    "adaptive_minus_even": {
+     "cost_bps": [
+      0.0021,
+      -0.01535,
+      0.02223
+     ],
+     "expected_cost_bps": [
+      -0.00061,
+      -0.00186,
+      0.00073
+     ],
+     "detector_alert_pp": [
+      3.84615,
+      -1.92308,
+      9.61538
+     ],
+     "observer_alert_pp": [
+      -2.88462,
+      -7.69231,
+      1.92308
+     ]
+    },
+    "adaptive_minus_reassigned": {
+     "cost_bps": [
+      0.00861,
+      -0.0092,
+      0.02584
+     ],
+     "expected_cost_bps": [
+      0.0,
+      -0.00152,
+      0.00151
+     ],
+     "detector_alert_pp": [
+      0.96154,
+      0.0,
+      2.88462
+     ],
+     "observer_alert_pp": [
+      -0.96154,
+      -2.88462,
+      0.0
+     ]
+    }
+   }
+  },
+  "SPY": {
+   "windows": 149,
+   "trades_dropped": 11,
+   "policies": {
+    "no_parent": {
+     "detector_alert_pct": [
+      32.21477,
+      24.83221,
+      39.59732
+     ],
+     "observer_alert_pct": [
+      15.43624,
+      10.06711,
+      21.47651
+     ]
+    },
+    "even": {
+     "detector_alert_pct": [
+      30.87248,
+      24.83221,
+      36.91275
+     ],
+     "observer_alert_pct": [
+      16.10738,
+      11.74497,
+      20.4698
+     ],
+     "cost_bps": [
+      0.87099,
+      0.57462,
+      1.18208
+     ],
+     "expected_cost_bps": [
+      0.93126,
+      0.93126,
+      0.93126
+     ],
+     "worst_5pct_mean_bps": 6.01791,
+     "mean_tick": 47.0,
+     "forced_last_slot": 0.0
+    },
+    "adaptive": {
+     "detector_alert_pct": [
+      31.87919,
+      25.83893,
+      37.91946
+     ],
+     "observer_alert_pct": [
+      16.77852,
+      12.41611,
+      21.47651
+     ],
+     "cost_bps": [
+      0.87216,
+      0.5766,
+      1.17831
+     ],
+     "expected_cost_bps": [
+      0.93068,
+      0.9298,
+      0.93154
+     ],
+     "worst_5pct_mean_bps": 5.94567,
+     "mean_tick": 46.48756,
+     "forced_last_slot": 0.14835
+    },
+    "reassigned": {
+     "detector_alert_pct": [
+      31.54362,
+      25.50336,
+      37.24832
+     ],
+     "observer_alert_pct": [
+      17.78523,
+      13.42282,
+      22.48322
+     ],
+     "cost_bps": [
+      0.86692,
+      0.5735,
+      1.17196
+     ],
+     "expected_cost_bps": [
+      0.93068,
+      0.92985,
+      0.93157
+     ],
+     "worst_5pct_mean_bps": 5.95901,
+     "mean_tick": 46.48756,
+     "forced_last_slot": 0.14835
+    }
+   },
+   "paired": {
+    "adaptive_minus_even": {
+     "cost_bps": [
+      0.00117,
+      -0.0105,
+      0.01324
+     ],
+     "expected_cost_bps": [
+      -0.00058,
+      -0.00146,
+      0.00028
+     ],
+     "detector_alert_pp": [
+      1.00671,
+      -2.34899,
+      4.36242
+     ],
+     "observer_alert_pp": [
+      0.67114,
+      -2.68456,
+      4.02685
+     ]
+    },
+    "adaptive_minus_reassigned": {
+     "cost_bps": [
+      0.00524,
+      -0.00425,
+      0.01418
+     ],
+     "expected_cost_bps": [
+      0.0,
+      -0.00123,
+      0.00114
+     ],
+     "detector_alert_pp": [
+      0.33557,
+      -0.67114,
+      1.67785
+     ],
+     "observer_alert_pp": [
+      -1.00671,
+      -2.68456,
+      0.67114
+     ]
+    }
+   }
+  }
+ },
+ "pooled": {
+  "windows": 570,
+  "policies": {
+   "no_parent": {
+    "detector_alert_pct": [
+     38.42105,
+     34.73684,
+     42.2807
+    ],
+    "observer_alert_pct": [
+     29.82456,
+     26.49123,
+     33.50877
+    ]
+   },
+   "even": {
+    "detector_alert_pct": [
+     37.01754,
+     34.03509,
+     40.17544
+    ],
+    "observer_alert_pct": [
+     27.01754,
+     24.47368,
+     29.64912
+    ],
+    "cost_bps": [
+     0.93292,
+     0.77855,
+     1.08064
+    ],
+    "expected_cost_bps": [
+     0.93126,
+     0.93126,
+     0.93126
+    ],
+    "worst_5pct_mean_bps": 6.11198,
+    "mean_tick": 47.0,
+    "forced_last_slot": 0.0
+   },
+   "adaptive": {
+    "detector_alert_pct": [
+     37.54386,
+     34.5614,
+     40.61404
+    ],
+    "observer_alert_pct": [
+     27.36842,
+     24.64912,
+     30.17544
+    ],
+    "cost_bps": [
+     0.93466,
+     0.77918,
+     1.08108
+    ],
+    "expected_cost_bps": [
+     0.93116,
+     0.9307,
+     0.93161
+    ],
+    "worst_5pct_mean_bps": 6.07906,
+    "mean_tick": 46.56795,
+    "forced_last_slot": 0.17398
+   },
+   "reassigned": {
+    "detector_alert_pct": [
+     37.45614,
+     34.47368,
+     40.52632
+    ],
+    "observer_alert_pct": [
+     27.36842,
+     24.73684,
+     30.08772
+    ],
+    "cost_bps": [
+     0.93139,
+     0.7781,
+     1.07872
+    ],
+    "expected_cost_bps": [
+     0.93116,
+     0.93074,
+     0.93164
+    ],
+    "worst_5pct_mean_bps": 6.07623,
+    "mean_tick": 46.56795,
+    "forced_last_slot": 0.17398
+   }
+  },
+  "paired": {
+   "adaptive_minus_even": {
+    "cost_bps": [
+     0.00174,
+     -0.00405,
+     0.00769
+    ],
+    "expected_cost_bps": [
+     -0.0001,
+     -0.00056,
+     0.00035
+    ],
+    "detector_alert_pp": [
+     0.52632,
+     -0.96491,
+     2.01754
+    ],
+    "observer_alert_pp": [
+     0.35088,
+     -1.31798,
+     2.01754
+    ]
+   },
+   "adaptive_minus_reassigned": {
+    "cost_bps": [
+     0.00327,
+     -0.00217,
+     0.00869
+    ],
+    "expected_cost_bps": [
+     0.0,
+     -0.00063,
+     0.0006
+    ],
+    "detector_alert_pp": [
+     0.08772,
+     -0.61404,
+     0.87719
+    ],
+    "observer_alert_pp": [
+     0.0,
+     -0.96491,
+     1.05263
+    ]
+   }
+  }
+ }
+}

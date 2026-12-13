@@ -55,7 +55,7 @@ def main():
               "symbols": {}}
     for symbol in args.symbols:
         summary = json.loads((args.tapes / f"{symbol}.summary.json").read_text())
-        tape = np.loadtxt(args.tapes / f"{symbol}.trades.csv", delimiter=",", skiprows=1, dtype=np.int64)
+        tape = np.loadtxt(args.tapes / f"{symbol}.trades.csv", delimiter=",", skiprows=1, dtype=np.int64, ndmin=2)
         signs = tape[:, 1]
         # A shuffle keeps the day's buy share and removes ordering.
         real, shuffled = score([signs, rng.permutation(signs)])

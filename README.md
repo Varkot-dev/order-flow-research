@@ -1,11 +1,99 @@
-# Does reacting to order flow improve execution?
+# Order Flow and Execution Lab
 
-**Follow-up studies**
+**Can you spot a split parent order in the trade tape, and does reacting to what you see lower execution cost?**
+
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![Go 1.22+](https://img.shields.io/badge/go-1.22%2B-00ADD8?logo=go&logoColor=white)
+[![CI](https://github.com/Varkot-dev/order-flow-research/actions/workflows/ci.yml/badge.svg)](https://github.com/Varkot-dev/order-flow-research/actions/workflows/ci.yml)
+![Data: simulation only](https://img.shields.io/badge/data-simulation%20only-orange)
+![Reproducible](https://img.shields.io/badge/results-reproducible%20from%20seed-2a6fbb)
+
+A research codebase that connects two questions about large orders executed in many small pieces.
+
+1. **Detection.** When a parent order is split into child trades, what evidence of persistent buying or selling survives in the sequence of trade signs?
+2. **Execution.** Given that a detector exists, how should a schedule be chosen, and how stale can a signal get before acting on it costs money?
+
+Everything here runs on a simulator with stated assumptions. **All numbers are simulation results, not market evidence**, and nothing identifies who a trader is. Order-splitting patterns alone do not identify retail or institutional traders.
+
+## Why this exists
+
+Large traders slice orders to limit price impact, and other participants try to infer the hidden order from the tape. Both sides of that game reduce to measurable quantities: how detectable is a schedule, and what does the schedule cost? This project builds the full loop (detector, replay engine, cost model, exact schedule optimizer, stale-signal control problem) so each claim can be checked against an exact or brute-force answer.
+
+## Key results (all simulated)
+
+| Question | Answer | Where |
+|---|---|---|
+| Can a detector rank active parent-order event times? | Moderately. Held-out ROC AUC 0.670 for the logistic model against 0.635 for a single 24-trade imbalance rule. At the 95th-percentile background threshold it recalls 22.9% of active event times. | [detector](detector/README.md) |
+| Does a policy that reacts to the detector lower cost? | **No clear effect.** Adaptive minus even spacing: -0.0012 bps (95% interval -0.0035 to +0.0012); early alerts +0.14 percentage points (-0.63 to +0.94). | [Study 1](#study-1-in-detail-an-adaptive-policy-under-independent-price-shocks) |
+| Does front-loading a schedule reveal the order? | Yes, in this model. Front-loading raised excess alarms by 2.70 percentage points (1.93 to 3.42) and mean cost by 0.043 bps (0.032 to 0.054). Jitter versus even: no change. | [execution](execution/README.md) |
+| What is the best fixed schedule? | Solved exactly. A 74-vertex minimum cut finds the optimum among 2.8 x 10^14 feasible schedules, checked against 72 exhaustive searches. | [OPTIMIZATION.md](OPTIMIZATION.md) |
+| How stale can a signal get? | A frozen signal-following policy beats the best fixed schedule with one block of delay and loses with two. Break-even drift is 0.0083 bps per event. | [control](control/METHODS.md) |
+
+![Adaptive minus even spacing](docs/figures/adaptive_vs_even.png)
+
+*Study 1 is a null result and is reported as one: the confidence intervals straddle zero on both measures.*
+
+![Stale signal](docs/figures/stale_signal.png)
+
+*Frozen means the policy is optimized for a fresh signal and not updated. Re-optimized means the policy knows the decayed drift. Expected shortfall in basis points, from `control/results.json`.*
+
+## Architecture
+
+```
+ synthetic tapes ──► detector/ (Python, logistic on rolling imbalance)
+                         │  exports weights + threshold (results/model.json)
+                         ▼
+                   main.go  (Go replay engine, 64-sign ring buffer, 29 ns per update)
+                         │  fill ticks
+                         ▼
+ execution/  paired cost comparison (even, jittered, front-loaded, adaptive)
+ solver/     exact min-cut for fixed schedules      ──► OPTIMIZATION.md
+ control/    Bellman solver for stale signals       ──► control/METHODS.md
+```
+
+## Repository map
+
+| Path | What it holds |
+|---|---|
+| `detector/` | Split-order detector, features, evaluation, tests |
+| `execution/` | Disclosure versus shortfall study across schedules |
+| `research.py`, `main.go` | End-to-end pipeline: fit in Python, replay in Go, compare policies |
+| `solver/`, `risk.py`, `frontier.py` | Graph-cut scheduling and the cost-variance frontier |
+| `control/` | Dynamic programming for a decaying directional signal |
+| `results/`, `*.json` | Saved outputs that the READMEs quote |
+| `scripts/make_figures.py` | Rebuilds the figures above from saved JSON |
+| `docs/figures/` | README figures |
+| `notes/` | Learning notes: methods, choices, rejected alternatives |
+
+## Limitations
+
+* Simulation only. Price innovations are independent of trade signs and other traders do not react, so measured detectability says nothing about real markets until the generator is replaced by replayed tape.
+* Single primary seed for the detector; the execution study adds five sensitivity seeds.
+* No reinforcement learning is trained here. The control study is dynamic programming on a known model, which is a different thing.
+* Cost parameters (0.5 bps half-spread, 0.2 bps impact per lot, 12-event decay) are illustrative.
+
+## Reproduce
+
+```sh
+python -m pip install -r requirements.txt
+go test ./...
+python -m unittest discover -s detector
+python -m unittest discover -s execution
+go build -buildvcs=false -o replay .
+OPENBLAS_NUM_THREADS=1 python research.py
+python scripts/make_figures.py            # needs matplotlib
+```
+
+The pinned environment is Python 3.13 with numpy 2.3.5 and scikit-learn 1.8.0, and Go 1.24; every saved JSON was reproduced exactly there. CI runs the test suites on each push.
+
+## Follow-up studies
 
 - [Optimal fixed schedules](OPTIMIZATION.md) — A 74-vertex minimum cut solves the 24-fill scheduling problem. Python checks the reduction against 72 exhaustive searches.
 - [How stale is too stale?](control/METHODS.md) — Adding a predictive Markov signal changes the answer. The frozen policy beats the best fixed schedule with one block of delay and loses with two. A Go Bellman solver and independent Python evaluator quantify the switch.
 
-## Initial experiment with independent price shocks
+---
+
+## Study 1 in detail: an adaptive policy under independent price shocks
 
 A Python research pipeline trains a split-order detector. A Go replay engine uses its last score to decide when to place the next child order. Python then compares transaction costs and early detection on paired synthetic tapes.
 

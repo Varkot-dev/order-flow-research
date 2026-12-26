@@ -221,7 +221,9 @@ def cmd_trades(api, outdir, tickers=None):
         if not rows:
             qc[m["market_id"]] = {"rows": 0, "pages": pages}
             continue
-        cols = list(rows[0].keys())
+        # drop identity fields (wallet, display name, pseudonym, bio, profile images): not needed and personal
+        DROP = {"proxy_wallet", "name", "pseudonym", "bio", "profile_image", "profile_image_optimized"}
+        cols = [c for c in rows[0].keys() if c not in DROP]
         ids = [r.get("transaction_hash", "") + "|" + str(r.get("sequence_id", "")) for r in rows]
         ts_raw = [int(r["timestamp"]) for r in rows]
         clean = sorted(rows, key=lambda r: (int(r["timestamp"]), str(r.get("sequence_id", ""))))

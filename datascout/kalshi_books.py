@@ -7,10 +7,16 @@ import sys, csv, os, json, time, random, datetime, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import get
 B = "https://api.elections.kalshi.com/trade-api/v2"
-GAP = 1.1  # seconds between calls ~ 10 tokens/s for orderbooks, 100-token calls get extra sleep
+GAP = 0.4  # ~25 tokens/s for 10-token calls; limit is free (benchmark download finished)
 
 def call(path, cost=10):
-    d = get(B + path, pause=0)
+    d = None
+    for k in range(10):  # shared rate limit: back off on 429 up to ~10 min
+        try:
+            d = get(B + path, pause=0, retries=1); break
+        except Exception as e:
+            if "429" not in str(e) or k == 9: raise
+            time.sleep(min(60, 5 * (k + 1)))
     time.sleep(GAP if cost <= 10 else GAP * 10)
     return d
 

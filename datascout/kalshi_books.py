@@ -67,7 +67,10 @@ def snapshot(out):
         meta = {}
         for i in range(0, len(uni), 100):
             ts = ",".join(u["ticker"] for u in uni[i:i+100])
-            for m in call("/markets?tickers=" + ts + "&limit=100", 100)["markets"]: meta[m["ticker"]] = m
+            try:
+                for m in call("/markets?tickers=" + ts + "&limit=100", 100)["markets"]: meta[m["ticker"]] = m
+            except Exception as e:  # keep going: books still get recorded, market fields left blank
+                print("meta batch failed", e)
         for u in uni:
             try:
                 m = meta.get(u["ticker"], {})
